@@ -1,0 +1,889 @@
+<!DOCTYPE html>
+<html lang="th" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>นายปัณณธร เพชรทอง (Mr. Pannathon Phetthong) | Portfolio - ICT มหาวิทยาลัยศรีปทุม</title>
+
+  <meta name="description" content="พอร์ตโฟลิโอ นายปัณณธร เพชรทอง (Mr. Pannathon Phetthong) รหัสนักศึกษา 68105308 นักศึกษาสาขาเทคโนโลยีสารสนเทศและการสื่อสาร (ICT) มหาวิทยาลัยศรีปทุม GPA 3.50">
+  <meta name="author" content="Pannathon Phetthong">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            'cyber-red': '#f43f5e',
+            'cyber-pink': '#ec4899',
+            'cyber-soft': '#F3F4F6'
+          },
+          fontFamily: {
+            cyber: ['"Orbitron"', '"IBM Plex Sans Thai"', 'sans-serif'],
+            sans: ['"IBM Plex Sans Thai"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Google Fonts: IBM Plex Sans Thai + JetBrains Mono + Orbitron -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Orbitron:wght@600;700;800;900&display=swap" rel="stylesheet">
+
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="font-sans antialiased selection:bg-rose-500 selection:text-white">
+
+  <!-- Hidden File Input for Changing Profile Avatar -->
+  <input type="file" id="profile-avatar-input" accept="image/*" class="hidden">
+
+  <!-- ========================================== -->
+  <!-- TOP UTILITY BAR (Sticky & Mobile-Friendly) -->
+  <!-- ========================================== -->
+  <header class="sticky top-0 z-40 cyber-header px-4 sm:px-6 py-3 flex items-center justify-between gap-2">
+    <div class="flex items-center gap-2.5 min-w-0">
+      <!-- Mobile Menu Toggle -->
+      <button id="mobile-menu-toggle" aria-label="เปิดเมนูนำทาง" class="lg:hidden p-2 rounded-xl cyber-subcard text-rose-400 hover:bg-rose-600 hover:text-white transition-all shrink-0">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+        </svg>
+      </button>
+
+      <!-- Brand & Student ID Pill -->
+      <div class="flex items-center gap-2.5 min-w-0">
+        <span class="w-2.5 h-2.5 rounded-full bg-rose-500 animate-pulse shrink-0"></span>
+        <span class="text-sm font-bold tracking-wider text-rose-400 font-cyber truncate">
+          PANNATHON.PP
+        </span>
+        <span class="hidden sm:inline-flex items-center px-2.5 py-0.5 text-xs font-mono font-semibold rounded-full bg-rose-500/12 text-rose-300 border border-rose-500/30 shrink-0">
+          ID: 68105308
+        </span>
+      </div>
+    </div>
+
+    <!-- Right Controls: TH | EN & Dark/Light -->
+    <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+      <!-- Language Switcher TH | EN -->
+      <div class="flex items-center p-1 rounded-xl cyber-subcard" role="group" aria-label="สลับภาษา TH หรือ EN">
+        <button id="btn-lang-th" type="button" class="px-2.5 py-1 text-xs sm:text-sm font-mono font-semibold rounded-lg bg-rose-600 text-white transition-all">
+          TH
+        </button>
+        <span class="text-gray-500 text-xs px-0.5 select-none">|</span>
+        <button id="btn-lang-en" type="button" class="px-2.5 py-1 text-xs sm:text-sm font-mono font-semibold rounded-lg theme-text-sec hover:text-rose-400 transition-all">
+          EN
+        </button>
+      </div>
+
+      <!-- Theme Toggle -->
+      <button id="btn-theme-toggle" type="button" aria-label="สลับโหมดสี" class="px-2.5 sm:px-3 py-1.5 rounded-xl cyber-subcard text-rose-400 hover:border-rose-400/60 transition-all text-xs sm:text-sm font-mono font-semibold flex items-center gap-1.5">
+        <span id="theme-icon">🌙</span>
+        <span id="theme-label" class="hidden md:inline">DARK</span>
+      </button>
+
+      <!-- Quick Call Button -->
+      <a href="tel:0800855329" class="hidden md:flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl btn-cyber-primary text-sm font-mono font-semibold">
+        <span>080-085-5329</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- ========================================== -->
+  <!-- MAIN LAYOUT (Sticky Left Sidebar + Content) -->
+  <!-- ========================================== -->
+  <div class="max-w-7xl mx-auto flex flex-col lg:flex-row min-h-screen relative">
+
+    <!-- Backdrop for Mobile Drawer -->
+    <div id="mobile-sidebar-backdrop" class="fixed inset-0 bg-black/75 backdrop-blur-xs z-40 hidden lg:hidden"></div>
+
+    <!-- ========================================== -->
+    <!-- STICKY LEFT VERTICAL SIDEBAR (4 เมนูหลัก) -->
+    <!-- ========================================== -->
+    <aside id="main-sidebar" class="fixed lg:sticky top-0 lg:top-[58px] left-0 h-screen lg:h-[calc(100vh-58px)] w-72 lg:w-64 xl:w-72 cyber-sidebar z-50 lg:z-30 p-5 flex flex-col justify-between transform -translate-x-full lg:translate-x-0 transition-transform duration-300 overflow-y-auto">
+      <div>
+        <!-- Mobile Drawer Close Row -->
+        <div class="flex items-center justify-between lg:hidden pb-3 mb-3 border-b border-rose-500/20">
+          <span class="font-cyber text-sm font-bold text-rose-400">NAVIGATION</span>
+          <button id="mobile-menu-close" type="button" aria-label="ปิดเมนู" class="p-1.5 rounded-lg cyber-subcard text-rose-400 hover:text-white">
+            ✕
+          </button>
+        </div>
+
+        <!-- Sidebar Profile Header -->
+        <div class="flex items-center gap-3.5 pb-5 border-b border-rose-500/20">
+          <div class="relative p-0.5 rounded-2xl bg-gradient-to-tr from-rose-600 to-pink-500 shrink-0">
+            <img src="assets/profile.jpg" alt="นายปัณณธร เพชรทอง" class="user-avatar-img w-12 h-12 rounded-[14px] object-cover object-top bg-slate-900">
+            <span class="absolute -bottom-1 -right-1 w-3.5 h-3.5 rounded-full bg-emerald-400 border-2 border-[#090a10]" title="Online"></span>
+          </div>
+          <div class="min-w-0">
+            <h2 class="font-bold text-sm theme-text-main truncate font-cyber">PANNATHON.PP</h2>
+            <p class="text-sm font-medium text-rose-400 truncate" data-i18n="nav.spu_badge">ICT ศรีปทุม (ปี 2)</p>
+            <p class="text-xs theme-text-muted font-mono">ID: 68105308</p>
+          </div>
+        </div>
+
+        <!-- 4 Main Navigation Links -->
+        <nav class="mt-6 space-y-2" aria-label="เมนูหลัก">
+          <a href="#section-home" class="sidebar-nav-link active-nav flex items-center gap-3 px-3.5 py-3 rounded-xl text-base font-medium transition-all border-l-4 border-transparent theme-text-sec hover:bg-rose-500/10 hover:text-rose-400">
+            <span class="font-mono text-sm font-bold text-rose-400 shrink-0">01</span>
+            <span data-i18n="nav.home">หน้าแรก</span>
+          </a>
+
+          <a href="#section-about" class="sidebar-nav-link flex items-center gap-3 px-3.5 py-3 rounded-xl text-base font-medium transition-all border-l-4 border-transparent theme-text-sec hover:bg-rose-500/10 hover:text-rose-400">
+            <span class="font-mono text-sm font-bold text-rose-400 shrink-0">02</span>
+            <span data-i18n="nav.about">เกี่ยวกับ &amp; การศึกษา</span>
+          </a>
+
+          <a href="#section-skills" class="sidebar-nav-link flex items-center gap-3 px-3.5 py-3 rounded-xl text-base font-medium transition-all border-l-4 border-transparent theme-text-sec hover:bg-rose-500/10 hover:text-rose-400">
+            <span class="font-mono text-sm font-bold text-rose-400 shrink-0">03</span>
+            <span data-i18n="nav.skills">ทักษะ &amp; ความเชี่ยวชาญ</span>
+          </a>
+
+          <a href="#section-contact" class="sidebar-nav-link flex items-center gap-3 px-3.5 py-3 rounded-xl text-base font-medium transition-all border-l-4 border-transparent theme-text-sec hover:bg-rose-500/10 hover:text-rose-400">
+            <span class="font-mono text-sm font-bold text-rose-400 shrink-0">04</span>
+            <span data-i18n="nav.contact">ติดต่อฉัน</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Sidebar Footer HUD -->
+      <div class="pt-5 mt-6 border-t border-rose-500/20 space-y-3">
+        <div class="p-3.5 rounded-xl cyber-subcard space-y-2 text-sm">
+          <div class="flex items-center justify-between">
+            <span class="theme-text-muted font-mono text-xs">STUDENT ID</span>
+            <span class="text-rose-400 font-mono font-semibold">68105308</span>
+          </div>
+          <div class="flex items-center justify-between">
+            <span class="theme-text-muted font-mono text-xs">GPA</span>
+            <span class="text-emerald-400 font-mono font-semibold">3.50</span>
+          </div>
+          <div class="flex items-center justify-between">
+            <span class="theme-text-muted font-mono text-xs">STATUS</span>
+            <span class="text-emerald-400 font-mono text-xs font-semibold">● ONLINE</span>
+          </div>
+        </div>
+
+        <button type="button" onclick="document.getElementById('profile-avatar-input').click()" class="w-full py-2.5 px-3 rounded-xl btn-cyber-secondary text-sm font-semibold flex items-center justify-center gap-2">
+          <span>📷</span>
+          <span data-i18n="hero.change_photo">เปลี่ยนรูปโปรไฟล์</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- ========================================== -->
+    <!-- MAIN CONTENT AREA (4 SECTIONS) -->
+    <!-- ========================================== -->
+    <main class="flex-1 w-full min-w-0 px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-16 lg:space-y-20">
+
+      <!-- ========================================== -->
+      <!-- 01. HOME / HERO SECTION -->
+      <!-- ========================================== -->
+      <section id="section-home" class="pt-1 scroll-mt-20">
+        <div class="cyber-card p-6 sm:p-8 lg:p-10 rounded-3xl relative overflow-hidden">
+          <!-- Subtle Ambient Accents (Reduced Glow for Comfort) -->
+          <div class="absolute -top-24 -right-24 w-72 h-72 bg-rose-500/10 rounded-full blur-3xl pointer-events-none"></div>
+          <div class="absolute -bottom-24 -left-24 w-72 h-72 bg-pink-600/10 rounded-full blur-3xl pointer-events-none"></div>
+
+          <div class="relative z-10 grid grid-cols-1 xl:grid-cols-12 gap-8 lg:gap-10 items-center">
+
+            <!-- Left Column: Name, Info, Stats & Primary Buttons -->
+            <div class="xl:col-span-7 space-y-5 text-left">
+              <!-- Top Status Pill -->
+              <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-rose-500/10 border border-rose-500/30 text-rose-300 text-sm font-medium">
+                <span class="w-2 h-2 rounded-full bg-rose-400 shrink-0"></span>
+                <span data-i18n="hero.badge">นักศึกษาชั้นปีที่ 2 ภาคเรียนที่ 1 • สาขา ICT มหาวิทยาลัยศรีปทุม</span>
+              </div>
+
+              <!-- Main Name Heading -->
+              <div class="space-y-1.5">
+                <h1 class="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight font-cyber leading-tight text-cyber-gradient" data-i18n="hero.name">
+                  นายปัณณธร เพชรทอง
+                </h1>
+                <p class="text-lg sm:text-xl font-bold text-rose-400 font-cyber" data-i18n="hero.name_sub">
+                  Mr. Pannathon Phetthong
+                </p>
+                <p class="text-base font-medium theme-text-sec pt-1" data-i18n="hero.title">
+                  นักพัฒนาเว็บ Full-Stack และนักออกแบบ UI/UX • สาขาเทคโนโลยีสารสนเทศและการสื่อสาร (ICT)
+                </p>
+              </div>
+
+              <!-- Bio Description (IBM Plex Sans Thai, 16px, #F3F4F6) -->
+              <p class="text-base theme-text-main leading-relaxed max-w-2xl" data-i18n="hero.bio">
+                นักศึกษาชั้นปีที่ 2 ภาคเรียนที่ 1 คณะเทคโนโลยีสารสนเทศ สาขาเทคโนโลยีสารสนเทศและการสื่อสาร (ICT) มหาวิทยาลัยศรีปทุม รหัสนักศึกษา 68105308 มีความตั้งใจในการพัฒนาเว็บแอปพลิเคชัน การออกแบบส่วนติดต่อผู้ใช้ (UI/UX) ที่ทันสมัยใช้งานง่าย และระบบฐานข้อมูล เพื่อต่อยอดสู่การเป็นนักพัฒนาซอฟต์แวร์มืออาชีพ
+              </p>
+
+              <!-- 3 Key Statistics (Cyber Display Numbers) -->
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5 pt-1">
+                <div class="p-4 rounded-2xl cyber-subcard">
+                  <div class="text-sm theme-text-muted font-medium" data-i18n="hero.stat_id_label">รหัสนักศึกษา</div>
+                  <div class="stat-number text-xl sm:text-2xl font-bold text-rose-400 mt-1">68105308</div>
+                  <div class="text-sm theme-text-sec mt-0.5" data-i18n="hero.stat_id_sub">มหาวิทยาลัยศรีปทุม</div>
+                </div>
+
+                <div class="p-4 rounded-2xl cyber-subcard">
+                  <div class="text-sm theme-text-muted font-medium" data-i18n="hero.stat_gpa_label">เกรดเฉลี่ยสะสม (GPA)</div>
+                  <div class="stat-number text-xl sm:text-2xl font-bold text-pink-400 mt-1">3.50</div>
+                  <div class="text-sm theme-text-sec mt-0.5" data-i18n="hero.stat_gpa_sub">ผลการเรียนดีเยี่ยม</div>
+                </div>
+
+                <div class="p-4 rounded-2xl cyber-subcard">
+                  <div class="text-sm theme-text-muted font-medium" data-i18n="hero.stat_year_label">ระดับชั้นปี</div>
+                  <div class="stat-number text-xl sm:text-2xl font-bold theme-text-main mt-1" data-i18n="hero.stat_year_val">2 / 1</div>
+                  <div class="text-sm theme-text-sec mt-0.5" data-i18n="hero.stat_year_sub">ชั้นปีที่ 2 เทอม 1</div>
+                </div>
+              </div>
+
+              <!-- Balanced Action Buttons (No broken Resume button) -->
+              <div class="flex flex-wrap items-center gap-3.5 pt-2">
+                <a href="#section-skills" class="btn-cyber-primary px-6 py-3 rounded-xl text-base font-semibold inline-flex items-center gap-2.5">
+                  <span data-i18n="hero.btn_view_skills">ดูทักษะ &amp; ความเชี่ยวชาญ</span>
+                  <span aria-hidden="true">↓</span>
+                </a>
+
+                <a href="#section-contact" class="btn-cyber-secondary px-6 py-3 rounded-xl text-base font-semibold inline-flex items-center gap-2">
+                  <span>📞</span>
+                  <span data-i18n="hero.btn_contact">ติดต่อฉัน</span>
+                </a>
+              </div>
+            </div>
+
+            <!-- Right Column: Cyber Avatar Card -->
+            <div class="xl:col-span-5 flex justify-center xl:justify-end">
+              <div class="cyber-avatar-card w-full max-w-sm rounded-3xl p-5 sm:p-6">
+                <!-- Cyber Corner Accents -->
+                <span class="cyber-corner cyber-corner-tl"></span>
+                <span class="cyber-corner cyber-corner-tr"></span>
+                <span class="cyber-corner cyber-corner-bl"></span>
+                <span class="cyber-corner cyber-corner-br"></span>
+
+                <!-- Card Top HUD Bar -->
+                <div class="flex items-center justify-between pb-3.5 mb-4 border-b border-rose-500/20">
+                  <span class="font-mono text-xs font-semibold text-rose-400 tracking-wider">PROFILE // ICT_SPU</span>
+                  <span class="inline-flex items-center gap-1.5 text-xs font-mono text-emerald-400 font-semibold">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                    ACTIVE
+                  </span>
+                </div>
+
+                <!-- Avatar Image Container -->
+                <div class="relative group rounded-2xl overflow-hidden border border-rose-500/35 bg-slate-900 aspect-[4/4.3]">
+                  <img src="assets/profile.jpg" alt="นายปัณณธร เพชรทอง (Mr. Pannathon Phetthong)" class="user-avatar-img w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105">
+                  <div class="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#090a10]/90 via-[#090a10]/30 to-transparent pointer-events-none"></div>
+
+                  <!-- Hover Upload Overlay -->
+                  <button type="button" onclick="document.getElementById('profile-avatar-input').click()" class="absolute inset-0 bg-[#090a10]/70 backdrop-blur-xs flex flex-col items-center justify-center text-white opacity-0 group-hover:opacity-100 transition-opacity cursor-pointer">
+                    <span class="text-2xl mb-1">📷</span>
+                    <span class="text-sm font-medium" data-i18n="hero.change_photo">เปลี่ยนรูปโปรไฟล์</span>
+                  </button>
+
+                  <!-- Bottom Overlay Identity Tag -->
+                  <div class="absolute bottom-3 left-3 right-3 flex items-center justify-between gap-2 pointer-events-none">
+                    <span class="px-2.5 py-1 rounded-lg bg-[#090a10]/85 border border-rose-500/40 font-mono text-xs font-semibold text-rose-300">
+                      ID: 68105308
+                    </span>
+                    <span class="px-2.5 py-1 rounded-lg bg-[#090a10]/85 border border-pink-500/40 font-mono text-xs font-semibold text-pink-300">
+                      GPA 3.50
+                    </span>
+                  </div>
+                </div>
+
+                <!-- Avatar Card Footer Metadata -->
+                <div class="mt-4 grid grid-cols-2 gap-2.5 text-sm">
+                  <div class="p-3 rounded-xl cyber-subcard">
+                    <div class="text-xs font-mono theme-text-muted">MAJOR</div>
+                    <div class="font-semibold theme-text-main mt-0.5 truncate" data-i18n="hero.card_major">สาขา ICT</div>
+                  </div>
+                  <div class="p-3 rounded-xl cyber-subcard">
+                    <div class="text-xs font-mono theme-text-muted">DOMAIN</div>
+                    <div class="font-mono font-semibold text-rose-400 mt-0.5 truncate">PANNATHON.PP</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================== -->
+      <!-- 02. ABOUT & EDUCATION SECTION -->
+      <!-- ========================================== -->
+      <section id="section-about" class="scroll-mt-20 space-y-6">
+        <!-- Section Header -->
+        <div class="flex items-center gap-3.5">
+          <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-rose-600 to-pink-600 flex items-center justify-center font-cyber font-bold text-base text-white shrink-0">
+            02
+          </div>
+          <div>
+            <h2 class="text-2xl sm:text-3xl font-bold theme-text-main font-cyber" data-i18n="about.title">
+              เกี่ยวกับ &amp; การศึกษา
+            </h2>
+            <p class="text-sm sm:text-base text-rose-400 mt-0.5" data-i18n="about.subtitle">
+              ข้อมูลส่วนตัวและประวัติการศึกษาตั้งแต่ระดับประถมศึกษาจนถึงระดับปริญญาตรี
+            </p>
+          </div>
+        </div>
+
+        <!-- About Personal Summary Card -->
+        <div class="cyber-card p-6 sm:p-8 rounded-3xl">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+            <div class="lg:col-span-7 space-y-3">
+              <h3 class="text-xl font-bold theme-text-main" data-i18n="about.who_title">
+                ข้อมูลส่วนตัวโดยสังเขป
+              </h3>
+              <p class="text-base theme-text-main leading-relaxed" data-i18n="about.who_desc1">
+                ผมชื่อ นายปัณณธร เพชรทอง (Mr. Pannathon Phetthong) ปัจจุบันกำลังศึกษาระดับปริญญาตรี ชั้นปีที่ 2 ภาคเรียนที่ 1 คณะเทคโนโลยีสารสนเทศ สาขาเทคโนโลยีสารสนเทศและการสื่อสาร (ICT) มหาวิทยาลัยศรีปทุม รหัสนักศึกษา 68105308 ด้วยเกรดเฉลี่ยสะสม (GPA) 3.50
+              </p>
+              <p class="text-base theme-text-sec leading-relaxed" data-i18n="about.who_desc2">
+                มีความสนใจเป็นพิเศษด้านการพัฒนาเว็บไซต์สมัยใหม่ทั้งฝั่งหน้าบ้าน (Frontend) และหลังบ้าน (Backend) การออกแบบ UI/UX ให้ใช้งานง่าย อ่านสบายตา ตลอดจนการจัดการฐานข้อมูลและเทคโนโลยีคลาวด์
+              </p>
+            </div>
+
+            <div class="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+              <div class="p-3.5 rounded-2xl cyber-subcard">
+                <div class="text-sm theme-text-muted" data-i18n="about.info_fullname_label">ชื่อ-นามสกุล</div>
+                <div class="text-base font-semibold theme-text-main mt-0.5" data-i18n="about.info_fullname_val">นายปัณณธร เพชรทอง</div>
+              </div>
+              <div class="p-3.5 rounded-2xl cyber-subcard">
+                <div class="text-sm theme-text-muted" data-i18n="about.info_id_label">รหัสนักศึกษา</div>
+                <div class="text-base font-mono font-bold text-rose-400 mt-0.5">68105308</div>
+              </div>
+              <div class="p-3.5 rounded-2xl cyber-subcard">
+                <div class="text-sm theme-text-muted" data-i18n="about.info_gpa_label">เกรดเฉลี่ยสะสม (GPA)</div>
+                <div class="text-base font-mono font-bold text-pink-400 mt-0.5">3.50</div>
+              </div>
+              <div class="p-3.5 rounded-2xl cyber-subcard">
+                <div class="text-sm theme-text-muted" data-i18n="about.info_location_label">ที่ตั้ง</div>
+                <div class="text-base font-semibold theme-text-main mt-0.5" data-i18n="about.info_location_val">กรุงเทพมหานคร, ประเทศไทย</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Education Highlight & 4-Level Timeline -->
+        <div class="cyber-card p-6 sm:p-8 rounded-3xl">
+          <!-- Current University Banner -->
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6 pb-6 border-b border-rose-500/20">
+            <div class="flex flex-col sm:flex-row sm:items-center gap-5">
+              <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl bg-white p-2 shadow-md border border-rose-500/25 flex items-center justify-center shrink-0 overflow-hidden">
+                <img src="assets/logos/spu.png" alt="มหาวิทยาลัยศรีปทุม (Sripatum University)" class="w-full h-full object-contain">
+              </div>
+
+              <div class="space-y-1.5">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-rose-500/15 text-rose-300 text-sm font-medium border border-rose-500/30">
+                  <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                  <span data-i18n="education.uni_badge">กำลังศึกษาอยู่ • ชั้นปีที่ 2 ภาคเรียนที่ 1</span>
+                </div>
+                <h3 class="text-xl sm:text-2xl font-bold theme-text-main" data-i18n="education.university">
+                  มหาวิทยาลัยศรีปทุม (Sripatum University)
+                </h3>
+                <p class="text-base font-semibold text-rose-400" data-i18n="education.major">
+                  คณะเทคโนโลยีสารสนเทศ • สาขาเทคโนโลยีสารสนเทศและการสื่อสาร (ICT)
+                </p>
+                <p class="text-sm sm:text-base theme-text-sec" data-i18n="education.degree">
+                  หลักสูตรวิทยาศาสตรบัณฑิต (วท.บ.) ระดับปริญญาตรี • รหัสนักศึกษา 68105308
+                </p>
+              </div>
+            </div>
+
+            <div class="flex flex-row lg:flex-col gap-3 shrink-0">
+              <div class="px-5 py-3.5 rounded-2xl cyber-subcard border border-rose-500/30 text-left lg:text-right flex-1">
+                <div class="text-sm theme-text-muted" data-i18n="education.gpa_label">เกรดเฉลี่ยสะสม (GPA)</div>
+                <div class="stat-number text-2xl font-bold text-rose-400 mt-0.5">3.50</div>
+                <div class="text-sm text-emerald-400 font-medium mt-0.5" data-i18n="education.gpax_badge">ชั้นปีที่ 2 เทอม 1 • SPU</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 4-Level Education Timeline -->
+          <div class="pt-6">
+            <h4 class="text-base font-semibold theme-text-main flex items-center gap-2 mb-4">
+              <span class="text-rose-400">🎓</span>
+              <span data-i18n="education.timeline_title">ประวัติการศึกษาทุกระดับชั้น</span>
+            </h4>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <!-- Level 4: Bachelor's Degree -->
+              <div class="p-5 rounded-2xl cyber-subcard border-l-4 border-l-rose-500 flex items-center gap-4">
+                <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-white p-1.5 shadow-sm border border-rose-500/20 flex items-center justify-center shrink-0 overflow-hidden">
+                  <img src="assets/logos/spu.png" alt="มหาวิทยาลัยศรีปทุม" class="w-full h-full object-contain">
+                </div>
+                <div class="space-y-1 min-w-0">
+                  <span class="inline-block text-sm font-semibold px-2.5 py-0.5 rounded-full bg-rose-500/15 text-rose-300" data-i18n="education.level4_tag">
+                    ระดับปริญญาตรี (ปี 2 เทอม 1)
+                  </span>
+                  <h5 class="text-base font-bold theme-text-main pt-0.5" data-i18n="education.level4_school">
+                    มหาวิทยาลัยศรีปทุม (Sripatum University)
+                  </h5>
+                  <p class="text-sm theme-text-sec leading-relaxed" data-i18n="education.level4_desc">
+                    สาขาเทคโนโลยีสารสนเทศและการสื่อสาร (ICT) • รหัสนักศึกษา 68105308 • GPA 3.50
+                  </p>
+                </div>
+              </div>
+
+              <!-- Level 3: High School -->
+              <div class="p-5 rounded-2xl cyber-subcard border-l-4 border-l-pink-500 flex items-center gap-4">
+                <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-white p-1.5 shadow-sm border border-pink-500/20 flex items-center justify-center shrink-0 overflow-hidden">
+                  <img src="assets/logos/surasakmontree.png" alt="โรงเรียนสุรศักดิ์มนตรี" class="w-full h-full object-contain">
+                </div>
+                <div class="space-y-1 min-w-0">
+                  <span class="inline-block text-sm font-semibold px-2.5 py-0.5 rounded-full bg-pink-500/15 text-pink-300" data-i18n="education.level3_tag">
+                    ระดับมัธยมศึกษาตอนปลาย (ม.4 - ม.6)
+                  </span>
+                  <h5 class="text-base font-bold theme-text-main pt-0.5" data-i18n="education.level3_school">
+                    โรงเรียนสุรศักดิ์มนตรี
+                  </h5>
+                  <p class="text-sm theme-text-sec leading-relaxed" data-i18n="education.level3_desc">
+                    สำเร็จการศึกษาระดับชั้นมัธยมศึกษาปีที่ 4 - 6 (Surasakmontree School)
+                  </p>
+                </div>
+              </div>
+
+              <!-- Level 2: Junior High -->
+              <div class="p-5 rounded-2xl cyber-subcard border-l-4 border-l-indigo-400 flex items-center gap-4">
+                <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-white p-1.5 shadow-sm border border-indigo-400/20 flex items-center justify-center shrink-0 overflow-hidden">
+                  <img src="assets/logos/tessaban1.png" alt="โรงเรียนเทศบาล ๑ (แตงอ่อนเผดิมวิทยา)" class="w-full h-full object-contain">
+                </div>
+                <div class="space-y-1 min-w-0">
+                  <span class="inline-block text-sm font-semibold px-2.5 py-0.5 rounded-full bg-indigo-500/15 text-indigo-300" data-i18n="education.level2_tag">
+                    ระดับมัธยมศึกษาตอนต้น (ม.1 - ม.3)
+                  </span>
+                  <h5 class="text-base font-bold theme-text-main pt-0.5" data-i18n="education.level2_school">
+                    โรงเรียนเทศบาล ๑ (แตงอ่อนเผดิมวิทยา)
+                  </h5>
+                  <p class="text-sm theme-text-sec leading-relaxed" data-i18n="education.level2_desc">
+                    สำเร็จการศึกษาระดับชั้นมัธยมศึกษาปีที่ 1 - 3 (เทศบาลนครสุราษฎร์ธานี)
+                  </p>
+                </div>
+              </div>
+
+              <!-- Level 1: Primary School -->
+              <div class="p-5 rounded-2xl cyber-subcard border-l-4 border-l-sky-400 flex items-center gap-4">
+                <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-white p-1.5 shadow-sm border border-sky-400/20 flex items-center justify-center shrink-0 overflow-hidden">
+                  <img src="assets/logos/thakham3.png" alt="โรงเรียนเทศบาลเมืองท่าข้าม ๓" class="w-full h-full object-contain rounded-xl">
+                </div>
+                <div class="space-y-1 min-w-0">
+                  <span class="inline-block text-sm font-semibold px-2.5 py-0.5 rounded-full bg-sky-500/15 text-sky-300" data-i18n="education.level1_tag">
+                    ระดับประถมศึกษา (ป.1 - ป.6)
+                  </span>
+                  <h5 class="text-base font-bold theme-text-main pt-0.5" data-i18n="education.level1_school">
+                    โรงเรียนเทศบาลเมืองท่าข้าม ๓
+                  </h5>
+                  <p class="text-sm theme-text-sec leading-relaxed" data-i18n="education.level1_desc">
+                    สำเร็จการศึกษาระดับชั้นประถมศึกษาปีที่ 1 - 6 (เทศบาลเมืองท่าข้าม จ.สุราษฎร์ธานี)
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================== -->
+      <!-- 03. SKILLS & EXPERTISE SECTION -->
+      <!-- ========================================== -->
+      <section id="section-skills" class="scroll-mt-20 space-y-6">
+        <!-- Section Header -->
+        <div class="flex items-center gap-3.5">
+          <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-rose-600 to-pink-600 flex items-center justify-center font-cyber font-bold text-base text-white shrink-0">
+            03
+          </div>
+          <div>
+            <h2 class="text-2xl sm:text-3xl font-bold theme-text-main font-cyber" data-i18n="skills.title">
+              ทักษะ &amp; ความเชี่ยวชาญ
+            </h2>
+            <p class="text-sm sm:text-base text-rose-400 mt-0.5" data-i18n="skills.subtitle">
+              ความสามารถด้านภาษาการเขียนโปรแกรม เฟรมเวิร์ก การออกแบบ และเครื่องมือพัฒนาซอฟต์แวร์
+            </p>
+          </div>
+        </div>
+
+        <!-- 4 Skill Category Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+          <!-- Category 1: Programming Languages -->
+          <div class="cyber-card p-6 rounded-3xl space-y-5">
+            <div class="flex items-center gap-3 pb-4 border-b border-rose-500/20">
+              <span class="text-2xl">💻</span>
+              <div>
+                <h3 class="font-bold text-lg theme-text-main" data-i18n="skills.cat_languages">
+                  ภาษาการเขียนโปรแกรม
+                </h3>
+                <p class="text-sm theme-text-sec" data-i18n="skills.cat_languages_desc">
+                  พื้นฐานการเขียนโค้ดเชิงโครงสร้าง เชิงวัตถุ และการจัดการข้อมูล
+                </p>
+              </div>
+            </div>
+
+            <div class="space-y-4">
+              <div>
+                <div class="flex justify-between items-baseline text-sm sm:text-base font-medium mb-1.5">
+                  <span class="theme-text-main">HTML5 &amp; Modern CSS</span>
+                  <span class="stat-number text-sm font-bold text-rose-400">90%</span>
+                </div>
+                <div class="h-2.5 rounded-full skill-bar-track overflow-hidden">
+                  <div class="h-full skill-bar-fill rounded-full" style="width: 90%"></div>
+                </div>
+              </div>
+
+              <div>
+                <div class="flex justify-between items-baseline text-sm sm:text-base font-medium mb-1.5">
+                  <span class="theme-text-main">JavaScript (ES6+) / TypeScript</span>
+                  <span class="stat-number text-sm font-bold text-pink-400">88%</span>
+                </div>
+                <div class="h-2.5 rounded-full skill-bar-track overflow-hidden">
+                  <div class="h-full skill-bar-fill rounded-full" style="width: 88%"></div>
+                </div>
+              </div>
+
+              <div>
+                <div class="flex justify-between items-baseline text-sm sm:text-base font-medium mb-1.5">
+                  <span class="theme-text-main">Python (Scripting &amp; Web API)</span>
+                  <span class="stat-number text-sm font-bold text-rose-400">85%</span>
+                </div>
+                <div class="h-2.5 rounded-full skill-bar-track overflow-hidden">
+                  <div class="h-full skill-bar-fill rounded-full" style="width: 85%"></div>
+                </div>
+              </div>
+
+              <div>
+                <div class="flex justify-between items-baseline text-sm sm:text-base font-medium mb-1.5">
+                  <span class="theme-text-main">SQL (MySQL / PostgreSQL / SQLite)</span>
+                  <span class="stat-number text-sm font-bold text-pink-400">86%</span>
+                </div>
+                <div class="h-2.5 rounded-full skill-bar-track overflow-hidden">
+                  <div class="h-full skill-bar-fill rounded-full" style="width: 86%"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Category 2: Frontend & UI/UX -->
+          <div class="cyber-card p-6 rounded-3xl space-y-5">
+            <div class="flex items-center gap-3 pb-4 border-b border-rose-500/20">
+              <span class="text-2xl">🎨</span>
+              <div>
+                <h3 class="font-bold text-lg theme-text-main" data-i18n="skills.cat_frontend">
+                  การพัฒนาฝั่งหน้าบ้าน &amp; UI/UX
+                </h3>
+                <p class="text-sm theme-text-sec" data-i18n="skills.cat_frontend_desc">
+                  ออกแบบและพัฒนาหน้าเว็บไซต์ให้สวยงาม รองรับทุกขนาดหน้าจอ
+                </p>
+              </div>
+            </div>
+
+            <div class="space-y-4">
+              <div>
+                <div class="flex justify-between items-baseline text-sm sm:text-base font-medium mb-1.5">
+                  <span class="theme-text-main">Tailwind CSS &amp; Responsive Design</span>
+                  <span class="stat-number text-sm font-bold text-rose-400">92%</span>
+                </div>
+                <div class="h-2.5 rounded-full skill-bar-track overflow-hidden">
+                  <div class="h-full skill-bar-fill rounded-full" style="width: 92%"></div>
+                </div>
+              </div>
+
+              <div>
+                <div class="flex justify-between items-baseline text-sm sm:text-base font-medium mb-1.5">
+                  <span class="theme-text-main">React.js &amp; Next.js</span>
+                  <span class="stat-number text-sm font-bold text-pink-400">86%</span>
+                </div>
+                <div class="h-2.5 rounded-full skill-bar-track overflow-hidden">
+                  <div class="h-full skill-bar-fill rounded-full" style="width: 86%"></div>
+                </div>
+              </div>
+
+              <div>
+                <div class="flex justify-between items-baseline text-sm sm:text-base font-medium mb-1.5">
+                  <span class="theme-text-main">Vanilla JavaScript DOM &amp; SPA</span>
+                  <span class="stat-number text-sm font-bold text-rose-400">88%</span>
+                </div>
+                <div class="h-2.5 rounded-full skill-bar-track overflow-hidden">
+                  <div class="h-full skill-bar-fill rounded-full" style="width: 88%"></div>
+                </div>
+              </div>
+
+              <div>
+                <div class="flex justify-between items-baseline text-sm sm:text-base font-medium mb-1.5">
+                  <span class="theme-text-main">UI/UX Prototyping (Figma)</span>
+                  <span class="stat-number text-sm font-bold text-pink-400">87%</span>
+                </div>
+                <div class="h-2.5 rounded-full skill-bar-track overflow-hidden">
+                  <div class="h-full skill-bar-fill rounded-full" style="width: 87%"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Category 3: Backend & Database -->
+          <div class="cyber-card p-6 rounded-3xl space-y-5">
+            <div class="flex items-center gap-3 pb-4 border-b border-rose-500/20">
+              <span class="text-2xl">🗄️</span>
+              <div>
+                <h3 class="font-bold text-lg theme-text-main" data-i18n="skills.cat_backend">
+                  การพัฒนาฝั่งหลังบ้าน &amp; ฐานข้อมูล
+                </h3>
+                <p class="text-sm theme-text-sec" data-i18n="skills.cat_backend_desc">
+                  สร้าง API ระบบยืนยันตัวตน และการออกแบบโครงสร้างฐานข้อมูล
+                </p>
+              </div>
+            </div>
+
+            <div class="space-y-4">
+              <div>
+                <div class="flex justify-between items-baseline text-sm sm:text-base font-medium mb-1.5">
+                  <span class="theme-text-main">Node.js &amp; Express REST APIs</span>
+                  <span class="stat-number text-sm font-bold text-rose-400">86%</span>
+                </div>
+                <div class="h-2.5 rounded-full skill-bar-track overflow-hidden">
+                  <div class="h-full skill-bar-fill rounded-full" style="width: 86%"></div>
+                </div>
+              </div>
+
+              <div>
+                <div class="flex justify-between items-baseline text-sm sm:text-base font-medium mb-1.5">
+                  <span class="theme-text-main">Cloudflare Workers &amp; D1 Database</span>
+                  <span class="stat-number text-sm font-bold text-pink-400">82%</span>
+                </div>
+                <div class="h-2.5 rounded-full skill-bar-track overflow-hidden">
+                  <div class="h-full skill-bar-fill rounded-full" style="width: 82%"></div>
+                </div>
+              </div>
+
+              <div>
+                <div class="flex justify-between items-baseline text-sm sm:text-base font-medium mb-1.5">
+                  <span class="theme-text-main">Relational Database Design</span>
+                  <span class="stat-number text-sm font-bold text-rose-400">85%</span>
+                </div>
+                <div class="h-2.5 rounded-full skill-bar-track overflow-hidden">
+                  <div class="h-full skill-bar-fill rounded-full" style="width: 85%"></div>
+                </div>
+              </div>
+
+              <div>
+                <div class="flex justify-between items-baseline text-sm sm:text-base font-medium mb-1.5">
+                  <span class="theme-text-main">Firebase &amp; Authentication</span>
+                  <span class="stat-number text-sm font-bold text-pink-400">83%</span>
+                </div>
+                <div class="h-2.5 rounded-full skill-bar-track overflow-hidden">
+                  <div class="h-full skill-bar-fill rounded-full" style="width: 83%"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Category 4: Tools, Cloud & DevOps -->
+          <div class="cyber-card p-6 rounded-3xl space-y-5">
+            <div class="flex items-center gap-3 pb-4 border-b border-rose-500/20">
+              <span class="text-2xl">⚙️</span>
+              <div>
+                <h3 class="font-bold text-lg theme-text-main" data-i18n="skills.cat_tools">
+                  เครื่องมือ คลาวด์ &amp; การทำงานร่วมกัน
+                </h3>
+                <p class="text-sm theme-text-sec" data-i18n="skills.cat_tools_desc">
+                  จัดการโค้ด การทดสอบระบบ และการนำเว็บไซต์ขึ้นใช้งานจริง
+                </p>
+              </div>
+            </div>
+
+            <div class="space-y-4">
+              <div>
+                <div class="flex justify-between items-baseline text-sm sm:text-base font-medium mb-1.5">
+                  <span class="theme-text-main">Git &amp; GitHub / GitHub Pages</span>
+                  <span class="stat-number text-sm font-bold text-rose-400">90%</span>
+                </div>
+                <div class="h-2.5 rounded-full skill-bar-track overflow-hidden">
+                  <div class="h-full skill-bar-fill rounded-full" style="width: 90%"></div>
+                </div>
+              </div>
+
+              <div>
+                <div class="flex justify-between items-baseline text-sm sm:text-base font-medium mb-1.5">
+                  <span class="theme-text-main">Cloudflare Pages &amp; Deployment</span>
+                  <span class="stat-number text-sm font-bold text-pink-400">85%</span>
+                </div>
+                <div class="h-2.5 rounded-full skill-bar-track overflow-hidden">
+                  <div class="h-full skill-bar-fill rounded-full" style="width: 85%"></div>
+                </div>
+              </div>
+
+              <div>
+                <div class="flex justify-between items-baseline text-sm sm:text-base font-medium mb-1.5">
+                  <span class="theme-text-main">VS Code &amp; Postman API Testing</span>
+                  <span class="stat-number text-sm font-bold text-rose-400">88%</span>
+                </div>
+                <div class="h-2.5 rounded-full skill-bar-track overflow-hidden">
+                  <div class="h-full skill-bar-fill rounded-full" style="width: 88%"></div>
+                </div>
+              </div>
+
+              <div>
+                <div class="flex justify-between items-baseline text-sm sm:text-base font-medium mb-1.5">
+                  <span class="theme-text-main">Basic Networking &amp; Linux CLI</span>
+                  <span class="stat-number text-sm font-bold text-pink-400">80%</span>
+                </div>
+                <div class="h-2.5 rounded-full skill-bar-track overflow-hidden">
+                  <div class="h-full skill-bar-fill rounded-full" style="width: 80%"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ========================================== -->
+      <!-- 04. CONTACT ME SECTION -->
+      <!-- ========================================== -->
+      <section id="section-contact" class="scroll-mt-20 space-y-6">
+        <!-- Section Header -->
+        <div class="flex items-center gap-3.5">
+          <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-rose-600 to-pink-600 flex items-center justify-center font-cyber font-bold text-base text-white shrink-0">
+            04
+          </div>
+          <div>
+            <h2 class="text-2xl sm:text-3xl font-bold theme-text-main font-cyber" data-i18n="contact.title">
+              ติดต่อฉัน
+            </h2>
+            <p class="text-sm sm:text-base text-rose-400 mt-0.5" data-i18n="contact.subtitle">
+              ช่องทางการติดต่อสอบถาม แลกเปลี่ยนความรู้ หรือร่วมพัฒนาโครงงานด้านไอที
+            </p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <!-- Direct Contact Cards -->
+          <div class="lg:col-span-5 space-y-4">
+            <div class="cyber-card p-5 rounded-3xl space-y-4">
+              <!-- Phone -->
+              <div class="p-4 rounded-2xl cyber-subcard flex items-start justify-between gap-3 cursor-pointer" onclick="copyTextToClipboard('0800855329', 'phone')">
+                <div class="space-y-0.5 min-w-0">
+                  <div class="text-sm theme-text-muted" data-i18n="contact.phone_label">เบอร์โทรศัพท์</div>
+                  <a href="tel:0800855329" onclick="event.stopPropagation()" class="text-lg font-mono font-bold text-rose-400 hover:text-rose-300 block">
+                    080-085-5329
+                  </a>
+                  <div class="text-sm theme-text-sec" data-i18n="contact.click_copy">คลิกเพื่อคัดลอกเบอร์โทร</div>
+                </div>
+                <span class="text-2xl shrink-0">📞</span>
+              </div>
+
+              <!-- Email -->
+              <div class="p-4 rounded-2xl cyber-subcard flex items-start justify-between gap-3 cursor-pointer" onclick="copyTextToClipboard('pannathon.phetthong@spu.ac.th', 'email')">
+                <div class="space-y-0.5 min-w-0">
+                  <div class="text-sm theme-text-muted" data-i18n="contact.email_label">อีเมล</div>
+                  <a href="mailto:pannathon.phetthong@spu.ac.th" onclick="event.stopPropagation()" class="text-sm sm:text-base font-mono font-semibold theme-text-main hover:text-rose-400 block break-all">
+                    pannathon.phetthong@spu.ac.th
+                  </a>
+                  <div class="text-sm theme-text-sec" data-i18n="contact.click_copy_email">คลิกเพื่อคัดลอกอีเมล</div>
+                </div>
+                <span class="text-2xl shrink-0">✉️</span>
+              </div>
+
+              <!-- University & Student ID -->
+              <div class="p-4 rounded-2xl cyber-subcard flex items-start justify-between gap-3">
+                <div class="space-y-0.5 min-w-0">
+                  <div class="text-sm theme-text-muted" data-i18n="contact.uni_label">สถาบันการศึกษา</div>
+                  <div class="text-base font-semibold theme-text-main" data-i18n="contact.uni_val">
+                    มหาวิทยาลัยศรีปทุม (สาขา ICT)
+                  </div>
+                  <div class="text-sm font-mono text-rose-400">
+                    ID: 68105308 • GPA 3.50
+                  </div>
+                </div>
+                <span class="text-2xl shrink-0">🏫</span>
+              </div>
+
+              <!-- GitHub / Domain -->
+              <div class="p-4 rounded-2xl cyber-subcard flex items-start justify-between gap-3">
+                <div class="space-y-0.5 min-w-0">
+                  <div class="text-sm theme-text-muted" data-i18n="contact.web_label">เว็บไซต์ / GitHub</div>
+                  <a href="https://pannathon2711-coder.github.io/portfolio1.1/" target="_blank" rel="noopener noreferrer" class="text-sm sm:text-base font-mono font-semibold text-pink-400 hover:underline block break-all">
+                    pannathon2711-coder.github.io/portfolio1.1/
+                  </a>
+                </div>
+                <span class="text-2xl shrink-0">🌐</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Interactive Contact Form -->
+          <div class="lg:col-span-7">
+            <form id="contact-form" class="cyber-card p-6 sm:p-8 rounded-3xl space-y-5">
+              <div>
+                <h3 class="text-xl font-bold theme-text-main" data-i18n="contact.form_title">ส่งข้อความถึงผม</h3>
+                <p class="text-sm sm:text-base theme-text-sec mt-1" data-i18n="contact.form_subtitle">
+                  กรอกข้อมูลด้านล่างเพื่อส่งข้อความหรือติดต่อพูดคุยได้โดยตรง
+                </p>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="contact-name" class="block text-sm sm:text-base font-medium theme-text-main mb-1.5" data-i18n="contact.label_name">
+                    ชื่อผู้ติดต่อ *
+                  </label>
+                  <input id="contact-name" type="text" required class="w-full px-4 py-2.5 rounded-xl cyber-input" placeholder="ระบุชื่อของคุณ" data-i18n-placeholder="contact.placeholder_name">
+                </div>
+
+                <div>
+                  <label for="contact-email" class="block text-sm sm:text-base font-medium theme-text-main mb-1.5" data-i18n="contact.label_email">
+                    อีเมลสำหรับตอบกลับ *
+                  </label>
+                  <input id="contact-email" type="email" required class="w-full px-4 py-2.5 rounded-xl cyber-input" placeholder="example@email.com" data-i18n-placeholder="contact.placeholder_email">
+                </div>
+              </div>
+
+              <div>
+                <label for="contact-message" class="block text-sm sm:text-base font-medium theme-text-main mb-1.5" data-i18n="contact.label_message">
+                  ข้อความ *
+                </label>
+                <textarea id="contact-message" rows="4" required class="w-full px-4 py-3 rounded-xl cyber-input resize-y" placeholder="พิมพ์ข้อความที่ต้องการติดต่อ..." data-i18n-placeholder="contact.placeholder_message"></textarea>
+              </div>
+
+              <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+                <button type="submit" class="btn-cyber-primary px-6 py-3 rounded-xl text-base font-semibold inline-flex items-center gap-2">
+                  <span>📨</span>
+                  <span data-i18n="contact.btn_send">ส่งข้อความ</span>
+                </button>
+                <a href="tel:0800855329" class="btn-cyber-secondary px-5 py-3 rounded-xl text-base font-semibold inline-flex items-center gap-2">
+                  <span>📞</span>
+                  <span data-i18n="contact.btn_call_now">โทร 080-085-5329</span>
+                </a>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================== -->
+      <!-- FOOTER -->
+      <!-- ========================================== -->
+      <footer class="pt-10 pb-12 border-t border-rose-500/20 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-sm theme-text-muted">
+        <div class="space-y-1">
+          <p class="theme-text-main font-semibold" data-i18n="footer.copy">
+            © 2026 นายปัณณธร เพชรทอง (Mr. Pannathon Phetthong) • รหัสนักศึกษา 68105308
+          </p>
+          <p class="text-sm text-rose-400" data-i18n="footer.designed_by">
+            สาขาเทคโนโลยีสารสนเทศและการสื่อสาร (ICT) มหาวิทยาลัยศรีปทุม
+          </p>
+        </div>
+
+        <a href="#section-home" class="px-4 py-2 rounded-xl cyber-subcard text-sm font-medium theme-text-sec hover:text-rose-400 transition-colors">
+          ↑ <span data-i18n="footer.back_top">กลับขึ้นด้านบน</span>
+        </a>
+      </footer>
+
+    </main>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="fixed bottom-5 right-5 left-5 sm:left-auto z-50 flex flex-col gap-2 sm:max-w-sm pointer-events-none *:pointer-events-auto"></div>
+
+  <!-- Main JavaScript Controller -->
+  <script src="app.js"></script>
+</body>
+</html>

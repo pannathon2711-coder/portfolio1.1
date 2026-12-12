@@ -1,227 +1,337 @@
-/* ===================================================================
-   Cyber/Tech Dark Mode (Soft Crimson / Rose Red Palette)
-   Custom Stylesheet for Pannathon Phetthong ICT Portfolio
-   =================================================================== */
+/*
+ * Dark Cyber Red/Pink Portfolio Stylesheet
+ * Pannathon Phetthong (Mr. Pannathon Phetthong)
+ * Student ID: 68105308 | GPA: 3.50 | ICT, Sripatum University
+ */
 
-@layer utilities {
-  /* Cyber Glow Shadows */
-  .glow-crimson {
-    box-shadow: 0 0 20px rgba(244, 63, 94, 0.45);
-  }
-  .glow-crimson-sm {
-    box-shadow: 0 0 10px rgba(244, 63, 94, 0.3);
-  }
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Orbitron:wght@600;700;800;900&display=swap');
+
+:root {
+  /* Dark Cyber Red / Pink Palette */
+  --cyber-red: #f43f5e;
+  --cyber-pink: #ec4899;
+  --cyber-pink-soft: #f472b6;
+  --cyber-crimson: #e11d48;
+  --cyber-glow-soft: rgba(244, 63, 94, 0.16);
+  --cyber-glow-pink: rgba(236, 72, 153, 0.15);
+
+  /* Default Dark Cyber Mode - Crisp Readability (#F3F4F6) */
+  --bg-main: #090a10;
+  --bg-card: rgba(16, 18, 28, 0.9);
+  --bg-sidebar: rgba(11, 13, 21, 0.96);
+  --bg-subcard: rgba(24, 27, 42, 0.85);
+  --bg-input: #141726;
+  --border-color: rgba(244, 63, 94, 0.24);
+  --border-hover: rgba(244, 114, 182, 0.55);
+
+  --text-main: #F3F4F6;
+  --text-secondary: #E5E7EB;
+  --text-muted: #9CA3AF;
 }
 
-/* Custom Scrollbar */
+/* Light Mode Support */
+body.light-mode {
+  --cyber-red: #e11d48;
+  --cyber-pink: #db2777;
+  --cyber-pink-soft: #ec4899;
+  --cyber-crimson: #be123c;
+  --cyber-glow-soft: rgba(225, 29, 72, 0.1);
+  --cyber-glow-pink: rgba(219, 39, 119, 0.1);
+
+  --bg-main: #f8fafc;
+  --bg-card: rgba(255, 255, 255, 0.96);
+  --bg-sidebar: rgba(255, 255, 255, 0.98);
+  --bg-subcard: #f1f5f9;
+  --bg-input: #f8fafc;
+  --border-color: rgba(225, 29, 72, 0.18);
+  --border-hover: rgba(219, 39, 119, 0.48);
+
+  --text-main: #111827;
+  --text-secondary: #374151;
+  --text-muted: #6B7280;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  font-family: 'IBM Plex Sans Thai', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 16px;
+  line-height: 1.7;
+  background-color: var(--bg-main);
+  background-image:
+    radial-gradient(at 0% 0%, rgba(244, 63, 94, 0.09) 0px, transparent 52%),
+    radial-gradient(at 100% 10%, rgba(236, 72, 153, 0.08) 0px, transparent 50%),
+    radial-gradient(at 50% 100%, rgba(190, 18, 60, 0.06) 0px, transparent 55%),
+    linear-gradient(rgba(255, 255, 255, 0.022) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.022) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 100% 100%, 44px 44px, 44px 44px;
+  background-attachment: fixed;
+  color: var(--text-main);
+  overflow-x: hidden;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+body.light-mode {
+  background-image:
+    radial-gradient(at 0% 0%, rgba(244, 63, 94, 0.08) 0px, transparent 50%),
+    radial-gradient(at 100% 0%, rgba(236, 72, 153, 0.07) 0px, transparent 50%),
+    linear-gradient(rgba(15, 23, 42, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(15, 23, 42, 0.025) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 44px 44px, 44px 44px;
+}
+
+/* Typography Hierarchy */
+/* Cyber display font ONLY for large headings & numeric statistics */
+.font-cyber {
+  font-family: 'Orbitron', 'IBM Plex Sans Thai', sans-serif;
+  letter-spacing: 0.02em;
+}
+
+.font-body {
+  font-family: 'IBM Plex Sans Thai', sans-serif;
+}
+
+.font-mono {
+  font-family: 'JetBrains Mono', monospace;
+}
+
+/* Subtle, eye-friendly heading highlight (reduced glow) */
+.text-cyber-gradient {
+  background: linear-gradient(135deg, #ffffff 0%, #ffe4e6 45%, #fb7185 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 2px 10px rgba(244, 63, 94, 0.14));
+}
+
+body.light-mode .text-cyber-gradient {
+  background: linear-gradient(135deg, #111827 0%, #be123c 55%, #db2777 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: none;
+}
+
+.stat-number {
+  font-family: 'Orbitron', 'JetBrains Mono', monospace;
+  letter-spacing: 0.03em;
+  text-shadow: 0 0 10px rgba(244, 63, 94, 0.22);
+}
+
+body.light-mode .stat-number {
+  text-shadow: none;
+}
+
+/* Card Surfaces */
+.cyber-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  box-shadow: 0 10px 28px -12px rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(14px);
+  transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+}
+
+.cyber-card:hover {
+  border-color: var(--border-hover);
+  box-shadow: 0 14px 32px -12px rgba(0, 0, 0, 0.6), 0 0 16px var(--cyber-glow-soft);
+}
+
+.cyber-subcard {
+  background: var(--bg-subcard);
+  border: 1px solid var(--border-color);
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.cyber-subcard:hover {
+  border-color: var(--border-hover);
+}
+
+/* Cyber Avatar Card Frame */
+.cyber-avatar-card {
+  background: linear-gradient(160deg, rgba(24, 20, 36, 0.96) 0%, rgba(13, 15, 24, 0.98) 100%);
+  border: 1px solid rgba(244, 63, 94, 0.38);
+  box-shadow: 0 14px 34px -10px rgba(0, 0, 0, 0.65), 0 0 18px rgba(244, 63, 94, 0.14);
+  position: relative;
+}
+
+body.light-mode .cyber-avatar-card {
+  background: linear-gradient(160deg, #ffffff 0%, #fff1f2 100%);
+  border: 1px solid rgba(225, 29, 72, 0.28);
+  box-shadow: 0 14px 30px -10px rgba(15, 23, 42, 0.12);
+}
+
+/* Cyber Corner Brackets */
+.cyber-corner {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border-color: var(--cyber-red);
+  pointer-events: none;
+}
+
+.cyber-corner-tl {
+  top: -1px;
+  left: -1px;
+  border-top: 2px solid var(--cyber-red);
+  border-left: 2px solid var(--cyber-red);
+  border-top-left-radius: 12px;
+}
+
+.cyber-corner-tr {
+  top: -1px;
+  right: -1px;
+  border-top: 2px solid var(--cyber-pink);
+  border-right: 2px solid var(--cyber-pink);
+  border-top-right-radius: 12px;
+}
+
+.cyber-corner-bl {
+  bottom: -1px;
+  left: -1px;
+  border-bottom: 2px solid var(--cyber-pink);
+  border-left: 2px solid var(--cyber-pink);
+  border-bottom-left-radius: 12px;
+}
+
+.cyber-corner-br {
+  bottom: -1px;
+  right: -1px;
+  border-bottom: 2px solid var(--cyber-red);
+  border-right: 2px solid var(--cyber-red);
+  border-bottom-right-radius: 12px;
+}
+
+/* Header & Sidebar */
+.cyber-header {
+  background: var(--bg-sidebar);
+  border-bottom: 1px solid var(--border-color);
+  backdrop-filter: blur(14px);
+}
+
+.cyber-sidebar {
+  background: var(--bg-sidebar);
+  border-right: 1px solid var(--border-color);
+  backdrop-filter: blur(14px);
+}
+
+/* Navigation Active State */
+.sidebar-nav-link.active-nav {
+  background: rgba(244, 63, 94, 0.14);
+  color: #fb7185;
+  border-left-color: #f43f5e;
+}
+
+body.light-mode .sidebar-nav-link.active-nav {
+  background: rgba(225, 29, 72, 0.1);
+  color: #be123c;
+  border-left-color: #e11d48;
+}
+
+/* Buttons */
+.btn-cyber-primary {
+  background: linear-gradient(135deg, #f43f5e 0%, #db2777 100%);
+  color: #ffffff;
+  font-family: 'IBM Plex Sans Thai', sans-serif;
+  font-weight: 600;
+  border: 1px solid rgba(251, 113, 133, 0.45);
+  box-shadow: 0 4px 14px rgba(244, 63, 94, 0.25);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+.btn-cyber-primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(244, 63, 94, 0.35);
+  filter: brightness(1.06);
+}
+
+.btn-cyber-secondary {
+  background: rgba(244, 63, 94, 0.08);
+  border: 1px solid rgba(251, 113, 133, 0.4);
+  color: #fda4af;
+  font-family: 'IBM Plex Sans Thai', sans-serif;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.btn-cyber-secondary:hover {
+  background: rgba(244, 63, 94, 0.18);
+  border-color: #fb7185;
+  color: #ffffff;
+}
+
+body.light-mode .btn-cyber-secondary {
+  color: #be123c;
+  border-color: rgba(225, 29, 72, 0.38);
+}
+
+body.light-mode .btn-cyber-secondary:hover {
+  background: #e11d48;
+  color: #ffffff;
+}
+
+/* Skill Bars */
+.skill-bar-track {
+  background: rgba(244, 63, 94, 0.12);
+  border: 1px solid rgba(244, 63, 94, 0.18);
+}
+
+.skill-bar-fill {
+  background: linear-gradient(90deg, #e11d48 0%, #f43f5e 55%, #ec4899 100%);
+}
+
+/* Text Helpers */
+.theme-text-main {
+  color: var(--text-main);
+}
+
+.theme-text-sec {
+  color: var(--text-secondary);
+}
+
+.theme-text-muted {
+  color: var(--text-muted);
+}
+
+/* Form Inputs */
+.cyber-input {
+  background-color: var(--bg-input);
+  border: 1px solid var(--border-color);
+  color: var(--text-main);
+  font-family: 'IBM Plex Sans Thai', sans-serif;
+  font-size: 15px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.cyber-input::placeholder {
+  color: var(--text-muted);
+}
+
+.cyber-input:focus {
+  outline: none;
+  border-color: var(--cyber-red);
+  box-shadow: 0 0 0 3px rgba(244, 63, 94, 0.16);
+}
+
+/* Scrollbar */
 ::-webkit-scrollbar {
   width: 7px;
   height: 7px;
 }
+
 ::-webkit-scrollbar-track {
-  background: #07080c;
+  background: #090a10;
 }
+
+body.light-mode ::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+
 ::-webkit-scrollbar-thumb {
-  background: #be123c;
-  border-radius: 4px;
+  background: #374151;
+  border-radius: 9999px;
 }
+
 ::-webkit-scrollbar-thumb:hover {
   background: #f43f5e;
-  box-shadow: 0 0 10px #f43f5e;
 }
-
-/* Background Cyber Vignette & Subtle Grid */
-.cyber-vignette {
-  background: radial-gradient(circle at 50% 20%, rgba(244, 63, 94, 0.08) 0%, rgba(7, 8, 12, 0.95) 75%);
-}
-
-/* Scanline Effect */
-.cyber-scanline {
-  background: linear-gradient(
-    to bottom,
-    rgba(255,255,255,0),
-    rgba(255,255,255,0) 50%,
-    rgba(0, 0, 0, 0.3) 50%,
-    rgba(0, 0, 0, 0.3)
-  );
-  background-size: 100% 4px;
-}
-
-/* Cyber Angled Corner Box */
-.cyber-corner {
-  position: relative;
-}
-.cyber-corner::before,
-.cyber-corner::after {
-  content: '';
-  position: absolute;
-  width: 8px;
-  height: 8px;
-  border-color: #f43f5e;
-  pointer-events: none;
-}
-.cyber-corner::before {
-  top: -1px;
-  left: -1px;
-  border-top: 2px solid #f43f5e;
-  border-left: 2px solid #f43f5e;
-}
-.cyber-corner::after {
-  bottom: -1px;
-  right: -1px;
-  border-bottom: 2px solid #f43f5e;
-  border-right: 2px solid #f43f5e;
-}
-
-/* Cyber Buttons */
-.cyber-btn {
-  position: relative;
-  overflow: hidden;
-  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-  letter-spacing: 0.08em;
-}
-
-.cyber-btn-primary {
-  background: linear-gradient(135deg, #e11d48, #9f1239);
-  color: #ffffff;
-  border: 1px solid rgba(251, 113, 133, 0.4);
-}
-.cyber-btn-primary:hover {
-  background: linear-gradient(135deg, #f43f5e, #be123c);
-  border-color: #fb7185;
-  box-shadow: 0 0 25px rgba(244, 63, 94, 0.6);
-  transform: translateY(-2px);
-}
-
-.cyber-btn-secondary {
-  background: rgba(18, 16, 24, 0.85);
-  color: #ffffff;
-  border: 1px solid rgba(244, 63, 94, 0.3);
-}
-.cyber-btn-secondary:hover {
-  border-color: #f43f5e;
-  background: rgba(244, 63, 94, 0.15);
-  box-shadow: 0 0 20px rgba(244, 63, 94, 0.3);
-  transform: translateY(-2px);
-}
-
-/* Cyber Badges / Chips */
-.cyber-chip {
-  display: inline-block;
-  padding: 2px 8px;
-  border-radius: 4px;
-  background: rgba(244, 63, 94, 0.08);
-  border: 1px solid rgba(244, 63, 94, 0.25);
-  color: #fda4af;
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  font-size: 11px;
-  transition: all 0.2s ease;
-}
-.cyber-chip:hover {
-  background: rgba(244, 63, 94, 0.2);
-  border-color: #f43f5e;
-  color: #ffffff;
-}
-
-/* Filter Buttons */
-.filter-btn.active {
-  background: #e11d48;
-  border-color: #fb7185;
-  color: #ffffff;
-  box-shadow: 0 0 15px rgba(244, 63, 94, 0.4);
-}
-
-/* Nav Link Active State */
-.nav-item.active {
-  background: rgba(244, 63, 94, 0.2) !important;
-  border-color: rgba(244, 63, 94, 0.5) !important;
-  color: #ffffff !important;
-  box-shadow: 0 0 12px rgba(244, 63, 94, 0.25);
-}
-
-/* Radar Rotating Animations for Avatar */
-@keyframes radarRotate {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
-}
-@keyframes radarRotateReverse {
-  from { transform: rotate(360deg); }
-  to { transform: rotate(0deg); }
-}
-
-.cyber-radar-ring {
-  animation: radarRotate 18s linear infinite;
-}
-.cyber-radar-ring-reverse {
-  animation: radarRotateReverse 12s linear infinite;
-}
-
-/* Glitch Text Subtle Effect */
-@keyframes subtleGlitch {
-  0% { transform: translate(0) }
-  20% { transform: translate(-1px, 1px) }
-  40% { transform: translate(-1px, -1px) }
-  60% { transform: translate(1px, 1px) }
-  80% { transform: translate(1px, -1px) }
-  100% { transform: translate(0) }
-}
-.glitch-hover:hover {
-  animation: subtleGlitch 0.2s ease infinite;
-}
-
-/* Smooth Canvas Blend */
-#cyber-canvas {
-  mix-blend-mode: screen;
-}
-
-/* ===================================================================
-   Cyber Gold Styles (Golden Borders, Lines, Chips & Glows)
-   =================================================================== */
-.cyber-corner-gold {
-  position: relative;
-}
-.cyber-corner-gold::before,
-.cyber-corner-gold::after {
-  content: '';
-  position: absolute;
-  width: 10px;
-  height: 10px;
-  pointer-events: none;
-}
-.cyber-corner-gold::before {
-  top: -1px;
-  left: -1px;
-  border-top: 2px solid #fbbf24;
-  border-left: 2px solid #fbbf24;
-  filter: drop-shadow(0 0 4px #f59e0b);
-}
-.cyber-corner-gold::after {
-  bottom: -1px;
-  right: -1px;
-  border-bottom: 2px solid #fbbf24;
-  border-right: 2px solid #fbbf24;
-  filter: drop-shadow(0 0 4px #f59e0b);
-}
-
-.cyber-chip-gold {
-  display: inline-block;
-  padding: 3px 9px;
-  border-radius: 6px;
-  background: rgba(245, 158, 11, 0.1);
-  border: 1px solid rgba(245, 158, 11, 0.35);
-  color: #fde68a;
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  font-size: 11px;
-  transition: all 0.25s ease;
-}
-.cyber-chip-gold:hover {
-  background: rgba(245, 158, 11, 0.25);
-  border-color: #fbbf24;
-  color: #ffffff;
-  box-shadow: 0 0 10px rgba(245, 158, 11, 0.4);
-}
-
-.gold-glow {
-  box-shadow: 0 0 25px rgba(245, 158, 11, 0.35);
-}
-

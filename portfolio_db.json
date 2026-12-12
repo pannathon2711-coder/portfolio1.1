@@ -1,0 +1,94 @@
+{
+  "domain": "PANNATHON.PP",
+  "database_name": "portfolio_db",
+  "engine": "Cloudflare D1 / Local JSON-SQL Engine",
+  "created_at": "2026-10-18T22:10:00.000Z",
+  "profile": {
+    "id": "main",
+    "student_id": "68105308",
+    "gpa": "3.50",
+    "name_th": "นายปัณณธร เพชรทอง",
+    "name_en": "Mr. Pannathon Phetthong",
+    "title_th": "Full-Stack Web Developer & UI/UX Designer • นักศึกษาสาขา ICT มหาวิทยาลัยศรีปทุม (ชั้นปีที่ 2 เทอม 1)",
+    "title_en": "Full-Stack Web Developer & UI/UX Designer • ICT Student at Sripatum University (Year 2, Semester 1)",
+    "current_year": "ชั้นปีที่ 2 ภาคเรียนที่ 1 (Year 2, Semester 1)",
+    "phone": "0800855329",
+    "email": "pannathon.phetthong@spu.ac.th",
+    "university_th": "มหาวิทยาลัยศรีปทุม",
+    "university_en": "Sripatum University (SPU)",
+    "major_th": "สาขาเทคโนโลยีสารสนเทศและการสื่อสาร (ICT)",
+    "major_en": "Information and Communication Technology (ICT)",
+    "education_history": [
+      {
+        "level_th": "ระดับปริญญาตรี (ชั้นปีที่ 2 ภาคเรียนที่ 1)",
+        "level_en": "Bachelor's Degree (Year 2, Semester 1)",
+        "school_th": "มหาวิทยาลัยศรีปทุม สาขาเทคโนโลยีสารสนเทศและการสื่อสาร (ICT)",
+        "school_en": "Sripatum University - Information and Communication Technology (ICT)"
+      },
+      {
+        "level_th": "ระดับมัธยมศึกษาตอนปลาย (ม.4 - ม.6)",
+        "level_en": "Upper Secondary / High School (M.4 - M.6)",
+        "school_th": "โรงเรียนสุรศักดิ์มนตรี",
+        "school_en": "Surasakmontree School"
+      },
+      {
+        "level_th": "ระดับมัธยมศึกษาตอนต้น (ม.1 - ม.3)",
+        "level_en": "Lower Secondary / Junior High (M.1 - M.3)",
+        "school_th": "โรงเรียนเทศบาล ๑ (แตงอ่อนเผดิมวิทยา)",
+        "school_en": "Tessaban 1 (Tang-on Phaderm Wittaya) School"
+      },
+      {
+        "level_th": "ระดับประถมศึกษา (ป.1 - ป.6)",
+        "level_en": "Primary Education (P.1 - P.6)",
+        "school_th": "โรงเรียนเทศบาลเมืองท่าข้าม ๓",
+        "school_en": "Tessaban Muang Thakham 3 School"
+      }
+    ]
+  },
+  "projects": [
+    {
+      "id": "proj_2",
+      "title_th": "แดชบอร์ดติดตามเครือข่ายและความปลอดภัยไซเบอร์ CyberHUD",
+      "title_en": "CyberHUD Security & Network Telemetry Dashboard",
+      "category": "frontend",
+      "description_th": "หน้าจอแดชบอร์ดแสดงผลแบบเรียลไทม์ พร้อมกราฟวิเคราะห์ทราฟฟิกเครือข่ายและระบบแจ้งเตือนความปลอดภัย",
+      "description_en": "Interactive dashboard with real-time WebSocket network monitoring, anomaly detection graphs, and modern UI.",
+      "technologies": "React, Tailwind CSS, Chart.js, Framer Motion, WebSockets",
+      "demo_url": "https://pannathon.pp/cyber-hud",
+      "github_url": "https://github.com/pannathon-phet/cyber-hud"
+    },
+    {
+      "id": "proj_3",
+      "title_th": "Cloudflare Edge API Gateway & Microservices",
+      "title_en": "Cloudflare Edge API Gateway & D1 Microservices",
+      "category": "backend",
+      "description_th": "ระบบ API ไร้เซิร์ฟเวอร์บน Cloudflare Workers เชื่อมโยงฐานข้อมูล D1 และ R2 Object Storage พร้อมระบบ Caching ความเร็วสูง",
+      "description_en": "High-performance serverless edge API microservices built on Cloudflare Workers, D1 SQL, and R2 Object Storage with distributed caching.",
+      "technologies": "Cloudflare Workers, D1 Database, R2 Storage, TypeScript, Hono.js",
+      "demo_url": "https://pannathon.pp/api/db-status",
+      "github_url": "https://github.com/pannathon-phet/edge-api"
+    }
+  ],
+  "certificates": [
+    {
+      "id": "cert_1",
+      "title_th": "Cloud Computing & Serverless Architecture Practitioner",
+      "title_en": "Cloud Computing & Serverless Architecture Practitioner",
+      "issuer_th": "สถาบันส่งเสริมเทคโนโลยีคลาวด์ & สมาคม ICT",
+      "issuer_en": "Cloud Technology Institute & ICT Association",
+      "issue_date": "2024-03-15",
+      "credential_id": "CLOUD-ICT-2024-8842",
+      "badge": "Cloud"
+    },
+    {
+      "id": "cert_2",
+      "title_th": "Full-Stack Modern Web Developer Certification (React & Node)",
+      "title_en": "Full-Stack Modern Web Developer Certification (React & Node)",
+      "issuer_th": "SPU ICT Developer Academy",
+      "issuer_en": "SPU ICT Developer Academy",
+      "issue_date": "2023-11-20",
+      "credential_id": "SPU-DEV-2023-4109",
+      "badge": "Web Dev"
+    }
+  ]
+}
