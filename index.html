@@ -40,9 +40,6 @@
 </head>
 <body class="font-sans antialiased selection:bg-rose-500 selection:text-white">
 
-  <!-- Hidden File Input for Changing Profile Avatar -->
-  <input type="file" id="profile-avatar-input" accept="image/*" class="hidden">
-
   <!-- ========================================== -->
   <!-- TOP UTILITY BAR (Sticky & Mobile-Friendly) -->
   <!-- ========================================== -->
@@ -117,7 +114,7 @@
         <!-- Sidebar Profile Header -->
         <div class="flex items-center gap-3.5 pb-5 border-b border-rose-500/20">
           <div class="relative p-0.5 rounded-2xl bg-gradient-to-tr from-rose-600 to-pink-500 shrink-0">
-            <img src="assets/profile.jpg" alt="นายปัณณธร เพชรทอง" class="user-avatar-img w-12 h-12 rounded-[14px] object-cover object-top bg-slate-900">
+            <img src="assets/profile.jpg" data-asset="profile" alt="นายปัณณธร เพชรทอง" class="user-avatar-img w-12 h-12 rounded-[14px] object-cover object-top bg-slate-900">
             <span class="absolute -bottom-1 -right-1 w-3.5 h-3.5 rounded-full bg-emerald-400 border-2 border-[#090a10]" title="Online"></span>
           </div>
           <div class="min-w-0">
@@ -152,7 +149,7 @@
       </div>
 
       <!-- Sidebar Footer HUD -->
-      <div class="pt-5 mt-6 border-t border-rose-500/20 space-y-3">
+      <div class="pt-5 mt-6 border-t border-rose-500/20">
         <div class="p-3.5 rounded-xl cyber-subcard space-y-2 text-sm">
           <div class="flex items-center justify-between">
             <span class="theme-text-muted font-mono text-xs">STUDENT ID</span>
@@ -167,11 +164,6 @@
             <span class="text-emerald-400 font-mono text-xs font-semibold">● ONLINE</span>
           </div>
         </div>
-
-        <button type="button" onclick="document.getElementById('profile-avatar-input').click()" class="w-full py-2.5 px-3 rounded-xl btn-cyber-secondary text-sm font-semibold flex items-center justify-center gap-2">
-          <span>📷</span>
-          <span data-i18n="hero.change_photo">เปลี่ยนรูปโปรไฟล์</span>
-        </button>
       </div>
     </aside>
 
@@ -217,24 +209,24 @@
                 นักศึกษาชั้นปีที่ 2 ภาคเรียนที่ 1 คณะเทคโนโลยีสารสนเทศ สาขาเทคโนโลยีสารสนเทศและการสื่อสาร (ICT) มหาวิทยาลัยศรีปทุม รหัสนักศึกษา 68105308 มีความตั้งใจในการพัฒนาเว็บแอปพลิเคชัน การออกแบบส่วนติดต่อผู้ใช้ (UI/UX) ที่ทันสมัยใช้งานง่าย และระบบฐานข้อมูล เพื่อต่อยอดสู่การเป็นนักพัฒนาซอฟต์แวร์มืออาชีพ
               </p>
 
-              <!-- 3 Key Statistics (Cyber Display Numbers) -->
+              <!-- 3 Key Statistics (Balanced Size & Full Color) -->
               <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5 pt-1">
-                <div class="p-4 rounded-2xl cyber-subcard">
+                <div class="p-3.5 sm:p-4 rounded-2xl cyber-subcard flex flex-col justify-between min-w-0 overflow-hidden">
                   <div class="text-sm theme-text-muted font-medium" data-i18n="hero.stat_id_label">รหัสนักศึกษา</div>
-                  <div class="stat-number text-xl sm:text-2xl font-bold text-rose-400 mt-1">68105308</div>
-                  <div class="text-sm theme-text-sec mt-0.5" data-i18n="hero.stat_id_sub">มหาวิทยาลัยศรีปทุม</div>
+                  <div class="stat-number text-base sm:text-[17px] xl:text-[16px] 2xl:text-lg font-bold text-rose-500 mt-1.5 whitespace-nowrap tracking-normal leading-tight">68105308</div>
+                  <div class="text-sm theme-text-sec mt-1 truncate" data-i18n="hero.stat_id_sub">มหาวิทยาลัยศรีปทุม</div>
                 </div>
 
-                <div class="p-4 rounded-2xl cyber-subcard">
+                <div class="p-3.5 sm:p-4 rounded-2xl cyber-subcard flex flex-col justify-between min-w-0 overflow-hidden">
                   <div class="text-sm theme-text-muted font-medium" data-i18n="hero.stat_gpa_label">เกรดเฉลี่ยสะสม (GPA)</div>
-                  <div class="stat-number text-xl sm:text-2xl font-bold text-pink-400 mt-1">3.50</div>
-                  <div class="text-sm theme-text-sec mt-0.5" data-i18n="hero.stat_gpa_sub">ผลการเรียนดีเยี่ยม</div>
+                  <div class="stat-number text-lg sm:text-xl font-bold text-pink-500 mt-1.5 whitespace-nowrap leading-tight">3.50</div>
+                  <div class="text-sm theme-text-sec mt-1 truncate" data-i18n="hero.stat_gpa_sub">ผลการเรียนดีเยี่ยม</div>
                 </div>
 
-                <div class="p-4 rounded-2xl cyber-subcard">
+                <div class="p-3.5 sm:p-4 rounded-2xl cyber-subcard flex flex-col justify-between min-w-0 overflow-hidden">
                   <div class="text-sm theme-text-muted font-medium" data-i18n="hero.stat_year_label">ระดับชั้นปี</div>
-                  <div class="stat-number text-xl sm:text-2xl font-bold theme-text-main mt-1" data-i18n="hero.stat_year_val">2 / 1</div>
-                  <div class="text-sm theme-text-sec mt-0.5" data-i18n="hero.stat_year_sub">ชั้นปีที่ 2 เทอม 1</div>
+                  <div class="stat-number text-lg sm:text-xl font-bold text-fuchsia-500 mt-1.5 whitespace-nowrap leading-tight" data-i18n="hero.stat_year_val">2 / 1</div>
+                  <div class="text-sm theme-text-sec mt-1 truncate" data-i18n="hero.stat_year_sub">ชั้นปีที่ 2 เทอม 1</div>
                 </div>
               </div>
 
@@ -271,15 +263,9 @@
                 </div>
 
                 <!-- Avatar Image Container -->
-                <div class="relative group rounded-2xl overflow-hidden border border-rose-500/35 bg-slate-900 aspect-[4/4.3]">
-                  <img src="assets/profile.jpg" alt="นายปัณณธร เพชรทอง (Mr. Pannathon Phetthong)" class="user-avatar-img w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105">
+                <div class="relative rounded-2xl overflow-hidden border border-rose-500/35 bg-slate-900 aspect-[4/4.3]">
+                  <img src="assets/profile.jpg" data-asset="profile" alt="นายปัณณธร เพชรทอง (Mr. Pannathon Phetthong)" class="user-avatar-img w-full h-full object-cover object-top">
                   <div class="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#090a10]/90 via-[#090a10]/30 to-transparent pointer-events-none"></div>
-
-                  <!-- Hover Upload Overlay -->
-                  <button type="button" onclick="document.getElementById('profile-avatar-input').click()" class="absolute inset-0 bg-[#090a10]/70 backdrop-blur-xs flex flex-col items-center justify-center text-white opacity-0 group-hover:opacity-100 transition-opacity cursor-pointer">
-                    <span class="text-2xl mb-1">📷</span>
-                    <span class="text-sm font-medium" data-i18n="hero.change_photo">เปลี่ยนรูปโปรไฟล์</span>
-                  </button>
 
                   <!-- Bottom Overlay Identity Tag -->
                   <div class="absolute bottom-3 left-3 right-3 flex items-center justify-between gap-2 pointer-events-none">
@@ -371,7 +357,7 @@
           <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6 pb-6 border-b border-rose-500/20">
             <div class="flex flex-col sm:flex-row sm:items-center gap-5">
               <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl bg-white p-2 shadow-md border border-rose-500/25 flex items-center justify-center shrink-0 overflow-hidden">
-                <img src="assets/logos/spu.png" alt="มหาวิทยาลัยศรีปทุม (Sripatum University)" class="w-full h-full object-contain">
+                <img src="assets/logos/spu.png" data-asset="spu" alt="มหาวิทยาลัยศรีปทุม (Sripatum University)" class="w-full h-full object-contain">
               </div>
 
               <div class="space-y-1.5">
@@ -411,7 +397,7 @@
               <!-- Level 4: Bachelor's Degree -->
               <div class="p-5 rounded-2xl cyber-subcard border-l-4 border-l-rose-500 flex items-center gap-4">
                 <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-white p-1.5 shadow-sm border border-rose-500/20 flex items-center justify-center shrink-0 overflow-hidden">
-                  <img src="assets/logos/spu.png" alt="มหาวิทยาลัยศรีปทุม" class="w-full h-full object-contain">
+                  <img src="assets/logos/spu.png" data-asset="spu" alt="มหาวิทยาลัยศรีปทุม" class="w-full h-full object-contain">
                 </div>
                 <div class="space-y-1 min-w-0">
                   <span class="inline-block text-sm font-semibold px-2.5 py-0.5 rounded-full bg-rose-500/15 text-rose-300" data-i18n="education.level4_tag">
@@ -429,7 +415,7 @@
               <!-- Level 3: High School -->
               <div class="p-5 rounded-2xl cyber-subcard border-l-4 border-l-pink-500 flex items-center gap-4">
                 <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-white p-1.5 shadow-sm border border-pink-500/20 flex items-center justify-center shrink-0 overflow-hidden">
-                  <img src="assets/logos/surasakmontree.png" alt="โรงเรียนสุรศักดิ์มนตรี" class="w-full h-full object-contain">
+                  <img src="assets/logos/surasakmontree.png" data-asset="surasakmontree" alt="โรงเรียนสุรศักดิ์มนตรี" class="w-full h-full object-contain">
                 </div>
                 <div class="space-y-1 min-w-0">
                   <span class="inline-block text-sm font-semibold px-2.5 py-0.5 rounded-full bg-pink-500/15 text-pink-300" data-i18n="education.level3_tag">
@@ -447,7 +433,7 @@
               <!-- Level 2: Junior High -->
               <div class="p-5 rounded-2xl cyber-subcard border-l-4 border-l-indigo-400 flex items-center gap-4">
                 <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-white p-1.5 shadow-sm border border-indigo-400/20 flex items-center justify-center shrink-0 overflow-hidden">
-                  <img src="assets/logos/tessaban1.png" alt="โรงเรียนเทศบาล ๑ (แตงอ่อนเผดิมวิทยา)" class="w-full h-full object-contain">
+                  <img src="assets/logos/tessaban1.png" data-asset="tessaban1" alt="โรงเรียนเทศบาล ๑ (แตงอ่อนเผดิมวิทยา)" class="w-full h-full object-contain">
                 </div>
                 <div class="space-y-1 min-w-0">
                   <span class="inline-block text-sm font-semibold px-2.5 py-0.5 rounded-full bg-indigo-500/15 text-indigo-300" data-i18n="education.level2_tag">
@@ -465,7 +451,7 @@
               <!-- Level 1: Primary School -->
               <div class="p-5 rounded-2xl cyber-subcard border-l-4 border-l-sky-400 flex items-center gap-4">
                 <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-white p-1.5 shadow-sm border border-sky-400/20 flex items-center justify-center shrink-0 overflow-hidden">
-                  <img src="assets/logos/thakham3.png" alt="โรงเรียนเทศบาลเมืองท่าข้าม ๓" class="w-full h-full object-contain rounded-xl">
+                  <img src="assets/logos/thakham3.png" data-asset="thakham3" alt="โรงเรียนเทศบาลเมืองท่าข้าม ๓" class="w-full h-full object-cover rounded-full">
                 </div>
                 <div class="space-y-1 min-w-0">
                   <span class="inline-block text-sm font-semibold px-2.5 py-0.5 rounded-full bg-sky-500/15 text-sky-300" data-i18n="education.level1_tag">
@@ -524,40 +510,40 @@
               <div>
                 <div class="flex justify-between items-baseline text-sm sm:text-base font-medium mb-1.5">
                   <span class="theme-text-main">HTML5 &amp; Modern CSS</span>
-                  <span class="stat-number text-sm font-bold text-rose-400">90%</span>
+                  <span class="stat-number text-sm font-bold text-rose-400">75%</span>
                 </div>
                 <div class="h-2.5 rounded-full skill-bar-track overflow-hidden">
-                  <div class="h-full skill-bar-fill rounded-full" style="width: 90%"></div>
+                  <div class="h-full skill-bar-fill rounded-full" style="width: 75%"></div>
                 </div>
               </div>
 
               <div>
                 <div class="flex justify-between items-baseline text-sm sm:text-base font-medium mb-1.5">
                   <span class="theme-text-main">JavaScript (ES6+) / TypeScript</span>
-                  <span class="stat-number text-sm font-bold text-pink-400">88%</span>
+                  <span class="stat-number text-sm font-bold text-pink-400">72%</span>
                 </div>
                 <div class="h-2.5 rounded-full skill-bar-track overflow-hidden">
-                  <div class="h-full skill-bar-fill rounded-full" style="width: 88%"></div>
+                  <div class="h-full skill-bar-fill rounded-full" style="width: 72%"></div>
                 </div>
               </div>
 
               <div>
                 <div class="flex justify-between items-baseline text-sm sm:text-base font-medium mb-1.5">
                   <span class="theme-text-main">Python (Scripting &amp; Web API)</span>
-                  <span class="stat-number text-sm font-bold text-rose-400">85%</span>
+                  <span class="stat-number text-sm font-bold text-rose-400">69%</span>
                 </div>
                 <div class="h-2.5 rounded-full skill-bar-track overflow-hidden">
-                  <div class="h-full skill-bar-fill rounded-full" style="width: 85%"></div>
+                  <div class="h-full skill-bar-fill rounded-full" style="width: 69%"></div>
                 </div>
               </div>
 
               <div>
                 <div class="flex justify-between items-baseline text-sm sm:text-base font-medium mb-1.5">
                   <span class="theme-text-main">SQL (MySQL / PostgreSQL / SQLite)</span>
-                  <span class="stat-number text-sm font-bold text-pink-400">86%</span>
+                  <span class="stat-number text-sm font-bold text-pink-400">71%</span>
                 </div>
                 <div class="h-2.5 rounded-full skill-bar-track overflow-hidden">
-                  <div class="h-full skill-bar-fill rounded-full" style="width: 86%"></div>
+                  <div class="h-full skill-bar-fill rounded-full" style="width: 71%"></div>
                 </div>
               </div>
             </div>
@@ -638,40 +624,40 @@
               <div>
                 <div class="flex justify-between items-baseline text-sm sm:text-base font-medium mb-1.5">
                   <span class="theme-text-main">Node.js &amp; Express REST APIs</span>
-                  <span class="stat-number text-sm font-bold text-rose-400">86%</span>
+                  <span class="stat-number text-sm font-bold text-rose-400">72%</span>
                 </div>
                 <div class="h-2.5 rounded-full skill-bar-track overflow-hidden">
-                  <div class="h-full skill-bar-fill rounded-full" style="width: 86%"></div>
+                  <div class="h-full skill-bar-fill rounded-full" style="width: 72%"></div>
                 </div>
               </div>
 
               <div>
                 <div class="flex justify-between items-baseline text-sm sm:text-base font-medium mb-1.5">
                   <span class="theme-text-main">Cloudflare Workers &amp; D1 Database</span>
-                  <span class="stat-number text-sm font-bold text-pink-400">82%</span>
+                  <span class="stat-number text-sm font-bold text-pink-400">68%</span>
                 </div>
                 <div class="h-2.5 rounded-full skill-bar-track overflow-hidden">
-                  <div class="h-full skill-bar-fill rounded-full" style="width: 82%"></div>
+                  <div class="h-full skill-bar-fill rounded-full" style="width: 68%"></div>
                 </div>
               </div>
 
               <div>
                 <div class="flex justify-between items-baseline text-sm sm:text-base font-medium mb-1.5">
                   <span class="theme-text-main">Relational Database Design</span>
-                  <span class="stat-number text-sm font-bold text-rose-400">85%</span>
+                  <span class="stat-number text-sm font-bold text-rose-400">71%</span>
                 </div>
                 <div class="h-2.5 rounded-full skill-bar-track overflow-hidden">
-                  <div class="h-full skill-bar-fill rounded-full" style="width: 85%"></div>
+                  <div class="h-full skill-bar-fill rounded-full" style="width: 71%"></div>
                 </div>
               </div>
 
               <div>
                 <div class="flex justify-between items-baseline text-sm sm:text-base font-medium mb-1.5">
                   <span class="theme-text-main">Firebase &amp; Authentication</span>
-                  <span class="stat-number text-sm font-bold text-pink-400">83%</span>
+                  <span class="stat-number text-sm font-bold text-pink-400">69%</span>
                 </div>
                 <div class="h-2.5 rounded-full skill-bar-track overflow-hidden">
-                  <div class="h-full skill-bar-fill rounded-full" style="width: 83%"></div>
+                  <div class="h-full skill-bar-fill rounded-full" style="width: 69%"></div>
                 </div>
               </div>
             </div>
@@ -695,40 +681,40 @@
               <div>
                 <div class="flex justify-between items-baseline text-sm sm:text-base font-medium mb-1.5">
                   <span class="theme-text-main">Git &amp; GitHub / GitHub Pages</span>
-                  <span class="stat-number text-sm font-bold text-rose-400">90%</span>
+                  <span class="stat-number text-sm font-bold text-rose-400">75%</span>
                 </div>
                 <div class="h-2.5 rounded-full skill-bar-track overflow-hidden">
-                  <div class="h-full skill-bar-fill rounded-full" style="width: 90%"></div>
+                  <div class="h-full skill-bar-fill rounded-full" style="width: 75%"></div>
                 </div>
               </div>
 
               <div>
                 <div class="flex justify-between items-baseline text-sm sm:text-base font-medium mb-1.5">
                   <span class="theme-text-main">Cloudflare Pages &amp; Deployment</span>
-                  <span class="stat-number text-sm font-bold text-pink-400">85%</span>
+                  <span class="stat-number text-sm font-bold text-pink-400">70%</span>
                 </div>
                 <div class="h-2.5 rounded-full skill-bar-track overflow-hidden">
-                  <div class="h-full skill-bar-fill rounded-full" style="width: 85%"></div>
+                  <div class="h-full skill-bar-fill rounded-full" style="width: 70%"></div>
                 </div>
               </div>
 
               <div>
                 <div class="flex justify-between items-baseline text-sm sm:text-base font-medium mb-1.5">
                   <span class="theme-text-main">VS Code &amp; Postman API Testing</span>
-                  <span class="stat-number text-sm font-bold text-rose-400">88%</span>
+                  <span class="stat-number text-sm font-bold text-rose-400">73%</span>
                 </div>
                 <div class="h-2.5 rounded-full skill-bar-track overflow-hidden">
-                  <div class="h-full skill-bar-fill rounded-full" style="width: 88%"></div>
+                  <div class="h-full skill-bar-fill rounded-full" style="width: 73%"></div>
                 </div>
               </div>
 
               <div>
                 <div class="flex justify-between items-baseline text-sm sm:text-base font-medium mb-1.5">
                   <span class="theme-text-main">Basic Networking &amp; Linux CLI</span>
-                  <span class="stat-number text-sm font-bold text-pink-400">80%</span>
+                  <span class="stat-number text-sm font-bold text-pink-400">68%</span>
                 </div>
                 <div class="h-2.5 rounded-full skill-bar-track overflow-hidden">
-                  <div class="h-full skill-bar-fill rounded-full" style="width: 80%"></div>
+                  <div class="h-full skill-bar-fill rounded-full" style="width: 68%"></div>
                 </div>
               </div>
             </div>
